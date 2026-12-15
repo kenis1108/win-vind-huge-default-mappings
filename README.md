@@ -1,51 +1,51 @@
-# win-vind Default Keymapping Compilation Tool
+# win-vind 默认键位映射汇总工具
 
-[中文版 README](README.zh.md)
+中文 | [English](README.en.md)
 
-## Project Overview
+## 项目简介
 
-This Python script aims to compile all default key mappings for win-vind. win-vind is a Vim-style input device driver designed for Windows. In the official documentation, default mappings are incrementally recorded across five versions of win-vind (tiny, small, normal, big, huge). The purpose of this script is to integrate the default mappings from all versions, effectively providing a comprehensive set of default mappings equivalent to the huge version, facilitating user learning and usage.
+这个 Python 脚本用来汇总 [win-vind](https://github.com/pit-ray/win-vind) 的所有默认键位映射。win-vind 是一个为 Windows 设计的 Vim 风格输入设备驱动程序。
 
-## Key Features
+官方文档里的默认映射是按 win-vind 的五个版本（tiny、small、normal、big、huge）从小到大递增记录的——想要一份 huge 版本的全量键位表，得在五份文档之间来回切。这个脚本把五个版本的映射全部抓下来、按标题合并，拼成一份等价于 huge 版本的完整键位表，方便查阅和学习。
 
-1. Extracts default key mappings for all versions from the win-vind official documentation.
-2. Merges table data under identical titles (h2 and h3).
-3. Adds a source_type column to each table, identifying the data source (tiny, small, normal, big, huge).
-4. Groups merged data by h2 titles and generates separate Markdown files.
-5. Implements error handling and retry mechanisms to enhance data retrieval reliability.
-6. Performs data integrity checks to ensure no rows are omitted.
+## 功能特点
 
-## Usage Instructions
+1. 从 win-vind 官方文档中提取所有版本的默认键位映射。
+2. 合并相同标题（h2 和 h3）下的表格数据。
+3. 为每个表格添加 `source_type` 列，标识数据来源（tiny、small、normal、big、huge）。
+4. 将合并后的数据按 h2 标题分组，生成独立的 Markdown 文件。
+5. 实现了错误处理和重试机制，提高数据获取的可靠性。
+6. 进行数据完整性检查，确保没有遗漏任何行。
 
-1. Ensure the required Python libraries are installed:
-   ```
-   pip install -r requirements.txt
-   ```
+## 使用方法
 
-2. Run the script:
-   ```
-   python get_keymap.py
-   ```
+1. 安装依赖：
 
-3. The script will create an `output_md_files` folder in the current directory, containing Markdown files grouped by h2 titles.
+```bash
+pip install -r requirements.txt
+```
 
-## Important Notes
+2. 运行脚本：
 
-- The script waits 20 seconds between each URL request to avoid overwhelming the server.
-- In case of network errors, the script automatically retries up to 3 times, with a 10-second interval between retries.
-- Special characters (such as <, >, |) in the generated Markdown files are escaped to ensure proper display.
+```bash
+python get_keymap.py
+```
 
-## Output Results
+3. 脚本会在当前目录下创建 `output_md_files` 文件夹，里面是按 h2 标题分组的 Markdown 文件。
 
-- The script generates multiple Markdown files, each corresponding to a main h2 title.
-- Each Markdown file contains relevant h3 subsections and corresponding key mapping tables.
-- Tables include an additional `source_type` column indicating which win-vind version the data comes from.
+## 注意事项
 
-By using this script, users can more conveniently review and learn all default key mappings for win-vind without needing to switch between different versions of the documentation.
+- 脚本会在每个 URL 请求之间等待 20 秒，避免对服务器造成过大压力。
+- 遇到网络错误会自动重试，最多 3 次，每次间隔 10 秒。
+- 生成的 Markdown 中特殊字符（如 `<`、`>`、`|`）已做转义处理，确保表格正确渲染。
 
-## Generated Markdown Files
+## 输出结果
 
-Here are the links to the generated Markdown files in the `output_md_files` folder:
+- 脚本生成多个 Markdown 文件，每个对应一个主要的 h2 标题。
+- 每个文件包含相关的 h3 小节和对应的键位映射表格。
+- 表格中多一列 `source_type`，标明这一行来自哪个 win-vind 版本。
+
+已生成的键位表（`output_md_files/` 目录）：
 
 - [Command Mode](output_md_files/Command_Mode.md)
 - [Edit Mode](output_md_files/Edit_Mode.md)
@@ -53,3 +53,7 @@ Here are the links to the generated Markdown files in the `output_md_files` fold
 - [Insert Mode](output_md_files/Insert_Mode.md)
 - [Resident Mode](output_md_files/Resident_Mode.md)
 - [Visual Mode](output_md_files/Visual_Mode.md)
+
+## 说明
+
+脚本只做抓取与合并，不包含 win-vind 本身的任何代码。键位含义、版本差异以 [win-vind 官方文档](https://pit-ray.github.io/win-vind/) 为准。
